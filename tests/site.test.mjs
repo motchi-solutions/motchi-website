@@ -45,6 +45,15 @@ test("page metadata sets the title, description and canonical path everywhere", 
   assert.equal(meta.twitter.card, "summary_large_image");
 });
 
+test("every page repeats the site name, type and locale, because its openGraph replaces the layout's", () => {
+  for (const path of ["/", "/about", "/websites/work", "/consulting"]) {
+    const { openGraph } = pageMetadata("Title", "Description", path);
+    assert.equal(openGraph.siteName, "Motchi Solutions");
+    assert.equal(openGraph.type, "website");
+    assert.equal(openGraph.locale, "en_CA");
+  }
+});
+
 test("site metadata names each branch and indexes only the production origin", () => {
   for (const branch of ["solutions", "websites", "consulting"]) {
     const meta = siteMetadata(branch);

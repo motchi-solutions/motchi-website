@@ -12,7 +12,7 @@ import {
 import { claim, hit, release, settle } from "../security/rate-limit.ts";
 import { verifyTurnstile } from "../security/turnstile.ts";
 import { type ContactStatus, referencedStatuses } from "./feedback.ts";
-import { signToken, verifyToken } from "./abuse.ts";
+import { purposeKey, signToken, verifyToken } from "./abuse.ts";
 import { acknowledgement, notification } from "./templates.ts";
 import { type ContactBranch, validateContact } from "./validation.ts";
 
@@ -130,7 +130,7 @@ function clientIp(request: Request): string {
 
 /** A keyed, one-way code, so stored rate-limit keys reveal nothing. */
 function scramble(kind: string, value: string): string {
-  return createHmac("sha256", getFormSecret())
+  return createHmac("sha256", purposeKey(getFormSecret(), "rate-limit"))
     .update(`${kind}:${value}`)
     .digest("hex")
     .slice(0, 32);

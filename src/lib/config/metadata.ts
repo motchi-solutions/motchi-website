@@ -5,12 +5,9 @@ import type { Metadata, Viewport } from "next";
 export function siteMetadata(branch: Branch): Metadata {
   const family = getSites();
   const site = family[branch];
-  // Google builds the result site name from the WebSite schema, og:site_name and
-  // the title. They must agree, so the root site uses the short brand "Motchi".
-  const brand = branch === "solutions" ? "Motchi" : site.name;
   return {
     metadataBase: new URL(site.url),
-    applicationName: brand,
+    applicationName: site.name,
     appleWebApp: { title: branch === "solutions" ? "Motchi" : site.shortName },
     creator: organization.displayName,
     publisher: organization.displayName,
@@ -20,7 +17,7 @@ export function siteMetadata(branch: Branch): Metadata {
     openGraph: {
       type: "website",
       locale: "en_CA",
-      siteName: brand,
+      siteName: site.name,
       title: site.name,
       description: site.description,
       url: "/",
@@ -79,10 +76,10 @@ export function websiteSchema() {
     "@context": "https://schema.org",
     "@type": "WebSite",
     "@id": `${solutions.url}/#website`,
-    // Google's site name: the short brand shown in results, with the full
-    // company name as the alternate.
-    name: "Motchi",
-    alternateName: solutions.name,
+    // Google's site name. It matches og:site_name and the app name, with the
+    // short brand as the alternate so searches for "Motchi" still resolve.
+    name: solutions.name,
+    alternateName: "Motchi",
     url: solutions.url,
     inLanguage: "en-CA",
     publisher: { "@id": `${solutions.url}/#organization` },

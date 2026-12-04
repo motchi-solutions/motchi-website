@@ -76,10 +76,10 @@ export function websiteSchema() {
     "@context": "https://schema.org",
     "@type": "WebSite",
     "@id": `${solutions.url}/#website`,
-    // Google's site name: the short brand shown in results, with the full
-    // company name as the alternate.
-    name: "Motchi",
-    alternateName: solutions.name,
+    // Google's site name. It matches og:site_name and the app name, with the
+    // short brand as the alternate so searches for "Motchi" still resolve.
+    name: solutions.name,
+    alternateName: "Motchi",
     url: solutions.url,
     inLanguage: "en-CA",
     publisher: { "@id": `${solutions.url}/#organization` },

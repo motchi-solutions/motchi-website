@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
+import { createHmac } from "node:crypto";
 import test from "node:test";
-import { signToken, verifyToken } from "../src/lib/email/abuse.ts";
+import { purposeKey, signToken, verifyToken } from "../src/lib/email/abuse.ts";
 import {
   acknowledgement,
   escapeHtml,
@@ -143,6 +144,27 @@ test("signed tokens reject tampering, fast submissions, and expiration", () => {
   assert.equal(verifyToken(secret, token, time + 500), false);
   assert.equal(verifyToken(secret, token, time + 3_600_001), false);
   assert.equal(verifyToken("other", token, time + 2500), false);
+});
+test("each purpose gets its own sub-key, so the form secret never signs two kinds of message", () => {
+  const secret = "s".repeat(40);
+  assert.equal(purposeKey(secret, "form-token").length, 32);
+  assert.deepEqual(
+    purposeKey(secret, "form-token"),
+    purposeKey(secret, "form-token"),
+  );
+  assert.notDeepEqual(
+    purposeKey(secret, "form-token"),
+    purposeKey(secret, "rate-limit"),
+  );
+  assert.notDeepEqual(
+    purposeKey(secret, "form-token"),
+    purposeKey("t".repeat(40), "form-token"),
+  );
+  // A token signed straight with the raw secret (the old format) is refused.
+  const time = 1_800_000_000_000;
+  const nonce = "a".repeat(32);
+  const legacy = `${time}.${nonce}.${createHmac("sha256", secret).update(`${time}.${nonce}`).digest("hex")}`;
+  assert.equal(verifyToken(secret, legacy, time + 2500), false);
 });
 test("email validation rejects malformed addresses and permits common plus addressing", () => {
   assert.equal(isEmail("alex+project@example.ca"), true);

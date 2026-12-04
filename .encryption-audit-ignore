@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "pattern": { "rule_id": "COM-HARDCODED-KEY", "file": "src/lib/config/env.ts" },
+      "reason": "Cloudflare's published Turnstile test keys, used only in development and tests. They are public, always pass, and are not secrets. Production requires real keys.",
+      "owner": "@motchi-solutions/pqc-skill-admin",
+      "expires": "2027-06-04"
+    }
+  ]
+}

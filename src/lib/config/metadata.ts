@@ -5,9 +5,12 @@ import type { Metadata, Viewport } from "next";
 export function siteMetadata(branch: Branch): Metadata {
   const family = getSites();
   const site = family[branch];
+  // Google builds the result site name from the WebSite schema, og:site_name and
+  // the title. They must agree, so the root site uses the short brand "Motchi".
+  const brand = branch === "solutions" ? "Motchi" : site.name;
   return {
     metadataBase: new URL(site.url),
-    applicationName: site.name,
+    applicationName: brand,
     appleWebApp: { title: branch === "solutions" ? "Motchi" : site.shortName },
     creator: organization.displayName,
     publisher: organization.displayName,
@@ -17,7 +20,7 @@ export function siteMetadata(branch: Branch): Metadata {
     openGraph: {
       type: "website",
       locale: "en_CA",
-      siteName: site.name,
+      siteName: brand,
       title: site.name,
       description: site.description,
       url: "/",

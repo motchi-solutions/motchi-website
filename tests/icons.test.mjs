@@ -48,7 +48,8 @@ test("metadata keeps domains and schema environment-aware without duplicate file
     process.env.SITE_URL = "https://preview.motchi.example";
     const metadata = siteMetadata("solutions");
     assert.equal(metadata.metadataBase.href, "https://preview.motchi.example/");
-    assert.equal(metadata.applicationName, "Motchi Solutions");
+    assert.equal(metadata.applicationName, "Motchi");
+    assert.equal(metadata.openGraph.siteName, "Motchi");
     assert.equal(metadata.title.template, "%s - Motchi Solutions");
     assert.equal(metadata.robots.index, false);
     assert.equal(metadata.icons, undefined);

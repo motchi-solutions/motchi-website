@@ -163,7 +163,18 @@ export function pageMetadata(
     title: absolute ? { absolute: title } : title,
     description,
     alternates: { canonical: path },
-    openGraph: { title, description, url: path, images: [image] },
+    // A page that sets openGraph replaces the layout's object (Next.js does not
+    // merge it), so the site name, type and locale are repeated here. Google
+    // reads og:site_name as one of its site-name signals.
+    openGraph: {
+      type: "website",
+      locale: "en_CA",
+      siteName: getSites().solutions.name,
+      title,
+      description,
+      url: path,
+      images: [image],
+    },
     twitter: {
       card: "summary_large_image",
       title,

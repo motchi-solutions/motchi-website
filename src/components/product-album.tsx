@@ -9,8 +9,48 @@ import {
   type RefObject,
 } from "react";
 import { LuPanelsTopLeft, LuSparkles } from "react-icons/lu";
-import { productSketches } from "@/content/product-concepts";
+import {
+  productSketches,
+  type ProductSketch,
+} from "@/content/product-concepts";
 import styles from "./products-hero.module.css";
+
+const albumSizes = "(max-width: 1023px) 208px, 280px";
+
+// One page of artwork: a picture, or an icon with a line of text.
+function AlbumArt({
+  sketch,
+  eager,
+  decorative = false,
+}: {
+  sketch: ProductSketch;
+  eager: boolean;
+  decorative?: boolean;
+}) {
+  if (sketch.icon) {
+    const Icon = sketch.icon;
+    return (
+      <span className={styles.albumStep}>
+        <span className={styles.albumStepIcon}>
+          <Icon aria-hidden="true" />
+        </span>
+        <span className={styles.albumStepText}>{sketch.text}</span>
+      </span>
+    );
+  }
+  if (!sketch.src || !sketch.width || !sketch.height) return null;
+  return (
+    <Image
+      src={sketch.src}
+      width={sketch.width}
+      height={sketch.height}
+      alt={decorative ? "" : (sketch.alt ?? "")}
+      sizes={albumSizes}
+      loading={eager ? "eager" : "lazy"}
+      draggable={false}
+    />
+  );
+}
 
 export function ProductAlbum({
   name,
@@ -376,20 +416,12 @@ export function ProductAlbum({
             aria-hidden="true"
           >
             <span className={styles.albumArt}>
-              <Image
-                src={upcoming.src}
-                width={upcoming.width}
-                height={upcoming.height}
-                alt=""
-                sizes="(max-width: 1023px) 208px, 280px"
-                loading={active ? "eager" : "lazy"}
-                draggable={false}
-              />
+              <AlbumArt sketch={upcoming} eager={active} decorative />
             </span>
             <span className={styles.albumCaption}>{upcoming.title}</span>
           </span>
         )}
-        {count > 2 && previous && (
+        {count > 2 && previous?.src && previous.width && previous.height && (
           <span hidden aria-hidden="true">
             <Image
               src={previous.src}
@@ -442,7 +474,7 @@ export function ProductAlbum({
           }}
           aria-label={
             count > 1
-              ? `Next preview. ${index + 1} of ${count}: ${title}`
+              ? `Next preview. ${index + 1} of ${count}: ${title}${sketch?.text ? `. ${sketch.text}` : ""}`
               : title
           }
         >
@@ -456,15 +488,7 @@ export function ProductAlbum({
           >
             <span className={styles.albumArt}>
               {sketch ? (
-                <Image
-                  loading={active ? "eager" : "lazy"}
-                  src={sketch.src}
-                  width={sketch.width}
-                  height={sketch.height}
-                  alt={sketch.alt}
-                  sizes="(max-width: 1023px) 208px, 280px"
-                  draggable={false}
-                />
+                <AlbumArt sketch={sketch} eager={active} />
               ) : (
                 <LuPanelsTopLeft
                   className={styles.albumPlaceholder}

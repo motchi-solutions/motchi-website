@@ -42,6 +42,8 @@
   align-items: center;
   justify-content: center;
   min-height: 3rem;
+  /* Short labels (Home, About) still get a 44px-wide target. */
+  min-width: 2.75rem;
 }
 /* A hidden bold copy reserves the current link's width, so moving between
    pages never nudges the other links. */

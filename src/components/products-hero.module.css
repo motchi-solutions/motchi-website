@@ -61,7 +61,7 @@
 }
 .stage {
   grid-area: preview;
-  --spotlight-color: #f393aa;
+  --spotlight-color: var(--brand-accent);
   overflow-x: clip;
   position: relative;
   isolation: isolate;
@@ -70,8 +70,9 @@
   min-width: 0;
   height: clamp(21rem, 35vw, 28rem);
 }
-.stage[data-product="1"] {
-  --spotlight-color: var(--brand-accent);
+/* Pink belongs to products with their own logo (Pop Tips), not to a list position. */
+.stage[data-has-logo="true"] {
+  --spotlight-color: #f393aa;
 }
 .carouselSlide {
   position: absolute;
@@ -234,6 +235,16 @@
   grid-area: contact;
   display: grid;
   min-width: 0;
+}
+.actionRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-related, 0.75rem);
+}
+@media (max-width: 1023px) {
+  .actionRow {
+    justify-content: center;
+  }
 }
 .copyReveal {
   min-width: 0;
@@ -741,15 +752,25 @@
 .album[data-active="true"][data-used="false"]
   .albumButton:not(:disabled)
   .albumPage {
-  animation: album-nudge 1100ms ease-in-out 950ms both;
+  animation: album-nudge 900ms ease-in-out 950ms both;
 }
+/* A short side-to-side shake that settles, inviting a swipe. */
 @keyframes album-nudge {
   0%,
   100% {
-    transform: perspective(700px) translateY(0) rotateX(0);
+    transform: translateX(0) rotate(0);
   }
-  50% {
-    transform: perspective(700px) translateY(-6px) rotateX(7deg);
+  20% {
+    transform: translateX(-7px) rotate(-1.6deg);
+  }
+  45% {
+    transform: translateX(6px) rotate(1.3deg);
+  }
+  70% {
+    transform: translateX(-3px) rotate(-0.6deg);
+  }
+  88% {
+    transform: translateX(1px) rotate(0.2deg);
   }
 }
 @keyframes album-turn {
@@ -866,6 +887,67 @@
   width: 100%;
   height: 100%;
   object-fit: contain;
+}
+/* Walkthrough page: icon over a line of text inside the square art area. */
+.albumStep {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 1rem;
+  padding: 0.5rem;
+  text-align: center;
+}
+.albumStepIcon {
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+  background: var(--active);
+  color: var(--active-foreground);
+  font-size: 1.875rem;
+}
+.albumPage:has(.albumStep) .albumCaption {
+  font-weight: 600;
+}
+/* Each new step settles in: icon pops, then the line fades up. */
+.albumStepIcon {
+  animation: step-icon-in 420ms var(--ease-reveal, ease-out) both;
+}
+.albumStepText {
+  animation: step-text-in 380ms var(--ease-reveal, ease-out) 120ms both;
+}
+@keyframes step-icon-in {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes step-text-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .albumStepIcon,
+  .albumStepText {
+    animation: none;
+  }
+}
+.albumStepText {
+  max-width: 17rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  text-wrap: balance;
 }
 .albumPage[data-tone="blush"] {
   background: #fff1f5;

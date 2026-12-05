@@ -16,6 +16,7 @@ import {
 } from "react-icons/lu";
 import { ButtonLink, Container, Eyebrow } from "./ui/primitives.tsx";
 import { products } from "@/content/products";
+import { productDoorIcons, productSketches } from "@/content/product-concepts";
 import { ProductAlbum } from "./product-album.tsx";
 import { productGateTiming, useProductGate } from "./use-product-gate.ts";
 import styles from "./products-hero.module.css";
@@ -135,6 +136,7 @@ function useSwipe(onSwipe: (direction: 1 | -1) => void) {
 
 // The two closed gate doors: logo on the left, name and status on the right.
 function GateDoors({ product }: { product: (typeof products)[number] }) {
+  const DoorIcon = productDoorIcons[product.name] ?? LuCircleHelp;
   return (
     <>
       <span className={styles.gateLeft} aria-hidden="true">
@@ -151,7 +153,7 @@ function GateDoors({ product }: { product: (typeof products)[number] }) {
               className={styles.doorLogo}
             />
           ) : (
-            <LuCircleHelp className={styles.doorIcon} />
+            <DoorIcon className={styles.doorIcon} />
           )}
         </span>
         <span className={styles.gateHandle} />
@@ -185,6 +187,8 @@ export function ProductsHero() {
   const previousOpen = useRef(false);
   const { gate, reset, moveGate, refreshHover } = useProductGate(selected);
   const product = products[selected];
+  // The no-script fallback shows the generic "coming soon" entry, always last.
+  const placeholder = products[products.length - 1];
 
   useEffect(() => {
     if (opened) {
@@ -386,7 +390,7 @@ export function ProductsHero() {
               <div
                 className={styles.stage}
                 data-entry-reveal=""
-                data-product={selected}
+                data-has-logo={Boolean(product.logo)}
                 data-open={opened}
                 data-product-swipe=""
                 onPointerMove={tilt}
@@ -512,7 +516,11 @@ export function ProductsHero() {
                 <p
                   id="product-browse-hint"
                   className={styles.previewHint}
-                  hidden={!opened || albumUsed || !product.logo}
+                  hidden={
+                    !opened ||
+                    albumUsed ||
+                    (productSketches[product.name]?.length ?? 0) < 2
+                  }
                 >
                   <LuMousePointerClick aria-hidden="true" />
                   <span className={styles.tapHint}>Tap or swipe to browse</span>
@@ -523,13 +531,26 @@ export function ProductsHero() {
               </div>
               <div className={styles.productActions} data-entry-reveal="">
                 <div key={product.name} className={styles.copyReveal}>
-                  <ButtonLink
-                    href={`/contact?topic=Products&product=${encodeURIComponent(product.name)}`}
-                  >
-                    {product.logo
-                      ? `Ask About ${product.name}`
-                      : "Ask about our products"}
-                  </ButtonLink>
+                  <div className={styles.actionRow}>
+                    {product.status === "Available" && (
+                      <ButtonLink
+                        href={product.url}
+                        target="_blank"
+                        rel="noopener"
+                      >
+                        Open {product.name}
+                        <span className="sr-only"> (opens in a new tab)</span>
+                      </ButtonLink>
+                    )}
+                    <ButtonLink
+                      href={`/contact?topic=Products&product=${encodeURIComponent(product.name)}`}
+                      secondary={product.status === "Available"}
+                    >
+                      {product.logo || product.status === "Available"
+                        ? `Ask about ${product.name}`
+                        : "Ask about our products"}
+                    </ButtonLink>
+                  </div>
                 </div>
               </div>
             </div>
@@ -537,9 +558,9 @@ export function ProductsHero() {
         </div>
         <noscript>
           <div className={styles.fallback}>
-            <h2 className="text-h3 font-semibold">{products[1].name}</h2>
-            <p className="mt-3 text-muted">{products[1].description}</p>
-            <p className="mt-2 text-sm text-muted">{products[1].status}</p>
+            <h2 className="text-h3 font-semibold">{placeholder.name}</h2>
+            <p className="mt-3 text-muted">{placeholder.description}</p>
+            <p className="mt-2 text-sm text-muted">{placeholder.status}</p>
             <ButtonLink
               href="/contact?topic=Products"
               className="content-action"

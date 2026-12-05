@@ -49,9 +49,12 @@ export function Products() {
                   <AnimatedLink
                     href={product.url}
                     external
+                    target="_blank"
+                    rel="noopener"
                     className="mt-(--space-action) min-h-12 text-accent"
                   >
                     Explore {product.name}
+                    <span className="sr-only"> (opens in a new tab)</span>
                   </AnimatedLink>
                 )}
               </div>

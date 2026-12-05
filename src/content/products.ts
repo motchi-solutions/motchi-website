@@ -11,6 +11,13 @@ export type Product = ProductBase &
 // Planned entries supplied by Motchi. No public availability or capabilities are claimed.
 export const products: Product[] = [
   {
+    name: "Encryption Audit",
+    description:
+      "An AI agent skill that finds weak or quantum-vulnerable encryption in your code. Built for the move to post-quantum standards, which NIST and NSA guidance points to by 2030. It helps you plan the fix.",
+    status: "Available",
+    url: "https://encryption-audit.motchi.ca",
+  },
+  {
     name: "Pop Tips",
     logo: { src: "/products/pop-tips/logo.png", width: 1254, height: 1254 },
     description:

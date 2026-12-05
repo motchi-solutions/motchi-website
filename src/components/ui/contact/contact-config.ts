@@ -402,6 +402,7 @@ const configurations: Record<Branch, ContactConfiguration> = {
 export type ContactEnquiryType = "websites" | "consulting" | "products";
 export const websiteTiers = ["Starter", "Business", "Advanced", "I'm not sure"];
 export const productNames = [
+  "Encryption Audit",
   "Pop Tips",
   "Our Next Chapter",
   "A new product idea",

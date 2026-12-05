@@ -58,6 +58,12 @@
     grid-template-columns: 1fr;
   }
 }
+/* Three products fit one row on laptops and monitors; two columns below. */
+@media (min-width: 1024px) {
+  .solutions-home #products .section-introduction + div {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
 
 @media (min-width: 768px) {
   .solutions-home #products .product-overview {

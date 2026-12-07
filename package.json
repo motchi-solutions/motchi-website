@@ -20,13 +20,13 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
-    "@biomejs/biome": "2.6.9",
+    "@biomejs/biome": "2.6.10",
     "@playwright/test": "1.65.2",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "prettier": "3.10.1",
+    "prettier": "3.10.2",
     "tailwindcss": "^4.3.5",
     "typescript": "7.0.2"
   },
@@ -34,7 +34,7 @@
   "dependencies": {
     "@floating-ui/react": "^0.27.20",
     "@vercel/analytics": "2.0.1",
-    "libphonenumber-js": "^1.13.17",
+    "libphonenumber-js": "^1.13.18",
     "next": "16.4.6",
     "react": "19.3.1",
     "react-dom": "19.3.1",

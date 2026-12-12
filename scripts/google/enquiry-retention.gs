@@ -25,7 +25,7 @@ const CONFIG = {
   calendarId: "primary",
   retentionMonths: 12,
   // true: email a report only. false: delete, then email what was deleted.
-  reportOnly: true,
+  reportOnly: false,
 };
 
 /** Daily trigger. Emails only when something is due. */

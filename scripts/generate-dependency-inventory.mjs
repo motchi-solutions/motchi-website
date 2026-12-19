@@ -124,7 +124,7 @@ const lines = [
   "",
   `Inventory refreshed and npm advisory audit run: **${today} (America/Toronto)**.`,
   "",
-  "Direct dependency versions and runtime/tooling classification come from [package-lock.json](../package-lock.json). The lockfile records the complete transitive tree; this document lists only direct dependencies. Use the Node 26 runtime in `.nvmrc` (26.12.1) and npm 11 or newer. The manifest permits Node >=24.22.1 <27; tests use Node native TypeScript support.",
+  "Direct dependency versions and runtime/tooling classification come from [package-lock.json](../package-lock.json). The lockfile records the complete transitive tree; this document lists only direct dependencies. Use the Node 26 runtime in `.nvmrc` (26.15.1) and npm 11 or newer. The manifest permits Node >=26.15.1 <27; tests use Node native TypeScript support.",
   "",
   `The audit covered the locked dependency tree (${audit.metadata.dependencies?.total ?? "unknown"} entries reported by npm, including optional packages). Results: **${counts.total} vulnerabilities** - ${counts.critical} critical, ${counts.high} high, ${counts.moderate} moderate, ${counts.low} low, and ${counts.info} informational. The scan includes transitive dependencies and is not a source-code security review.`,
   "",

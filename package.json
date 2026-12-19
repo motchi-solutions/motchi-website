@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "engines": {
-    "node": ">=24.22.1 <27",
+    "node": ">=26.15.1 <27",
     "npm": ">=11"
   },
   "scripts": {
@@ -20,22 +20,22 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
-    "@biomejs/biome": "2.6.9",
-    "@playwright/test": "1.65.2",
+    "@biomejs/biome": "2.6.11",
+    "@playwright/test": "1.66.1",
     "@tailwindcss/postcss": "^4.3.5",
-    "@types/node": "^26.6.11",
+    "@types/node": "^26.6.12",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "prettier": "3.10.1",
+    "prettier": "3.10.3",
     "tailwindcss": "^4.3.5",
-    "typescript": "7.0.2"
+    "typescript": "7.1.2"
   },
   "type": "module",
   "dependencies": {
     "@floating-ui/react": "^0.27.20",
     "@vercel/analytics": "2.0.1",
-    "libphonenumber-js": "^1.13.17",
-    "next": "16.4.6",
+    "libphonenumber-js": "^1.13.18",
+    "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-icons": "5.7.0",

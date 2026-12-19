@@ -4,7 +4,7 @@ One Next.js application for Motchi Solutions (MS), with Motchi Websites (MW) and
 
 ## Development
 
-Use Node 26.12.1 from `.nvmrc` and npm 11 or newer. Run everything from this directory:
+Use Node 26.15.1 from `.nvmrc` and npm 11 or newer. Run everything from this directory:
 
 ```bash
 npm ci

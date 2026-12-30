@@ -247,8 +247,8 @@ export function DraftControls({
 }
 
 /* Back and the primary action. The primary button stays enabled so pressing
-   it can explain what is missing (AGENTS.md: Interface copy); only sending
-   itself is unavailable without a token. */
+   it can explain what is missing (.claude/rules/interface.md: Interface
+   copy); only sending itself is unavailable without a token. */
 export function FormActions({
   step,
   sending,

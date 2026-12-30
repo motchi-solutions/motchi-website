@@ -1,9 +1,9 @@
 import { expect, test } from "@playwright/test";
 import { open, routes } from "./support.ts";
 
-/* Responsive layout at the widths AGENTS.md asks us to check: no sideways
-   page scroll, readable text, and comfortable touch targets. Runs once (the
-   desktop project) and sets each width itself. */
+/* Responsive layout at the widths .claude/rules/interface.md asks us to check:
+   no sideways page scroll, readable text, and comfortable touch targets. Runs
+   once (the desktop project) and sets each width itself. */
 const widths = [320, 375, 430, 768, 1024, 1366, 1536, 1920, 2560];
 
 test.describe("layout", () => {

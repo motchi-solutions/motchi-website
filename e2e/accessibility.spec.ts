@@ -156,7 +156,8 @@ test.describe("structure and keyboard", () => {
           // site and is absent from production builds.
           if (element.tagName === "NEXTJS-PORTAL") return "development";
           // A radio or checkbox inside an option card may hand its focus
-          // ring to the card (AGENTS.md: Interactive controls).
+          // ring to the card (.claude/rules/interface.md:
+          // Interactive controls).
           const shows = (target: Element) => {
             const style = getComputedStyle(target);
             return (

@@ -37,7 +37,7 @@ Two paths differ here: the site URL and business facts are in `src/lib/config/si
 - Environment variables used here include `BREVO_API_KEY`, `CONTACT_FORM_SECRET`, `CONTACT_FROM_EMAIL`, `CONTACT_TO_EMAIL` and `SITE_URL`. Follow the secrets rules in AGENTS.md. Check that config works through app behavior, such as the contact form showing "Send enquiry" rather than its fallback.
 - `.claude/settings.json` denies Claude Code access to secret files, and `.gitignore` ignores them. Keep both lists in step.
 - Mock contact delivery in UI and CI tests. Never send real mail as routine QA.
-- Inbound links from client sites use `utm_source=<client>&utm_medium=referral&utm_campaign=client-footer`. `src/lib/config/analytics.ts` strips all query strings before sending page views, so these tags are not counted yet. To track them, allow the `utm_*` keys through there and update the privacy policy.
+- Inbound links from client sites use `utm_source=<client>&utm_medium=referral&utm_campaign=client-footer`. `src/lib/config/analytics.ts` keeps only the `utm_*` tags and drops every other query string. If you change which keys it keeps, update the privacy policy.
 - Keep findings and debt in [docs/AUDIT.md](docs/AUDIT.md).
 
 ## Interface rules

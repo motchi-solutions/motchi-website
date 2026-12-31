@@ -84,16 +84,9 @@ How Motchi interfaces look, read and behave. They apply to all three service bra
 
 For significant new or redesigned sections:
 
-1. Identify the section's job.
-2. Establish the content hierarchy.
-3. Choose the outer container.
-4. Choose internal composition and readable widths.
-5. Define alignment and grouping.
-6. Define desktop, tablet, and mobile compositions.
-7. Define interaction states where applicable.
-8. Implement with existing tokens and components.
-9. Render and inspect in the browser where supported.
-10. Refine at least once if the result remains generic, awkward, or poorly grouped.
+1. Identify the section's job and establish its content hierarchy.
+2. Design the desktop, tablet, and mobile compositions to the layout contract above, then implement with existing tokens and components.
+3. Render and inspect in the browser where supported (see Visual Design Quality Gate). Refine at least once if the result remains generic, awkward, or poorly grouped.
 
 ## Visual Design Quality Gate
 

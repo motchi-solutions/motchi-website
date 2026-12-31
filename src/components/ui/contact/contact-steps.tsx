@@ -2,7 +2,7 @@
 
 /* The four steps of the Contact form. Each step only renders its fields; the
    state, validation timing, and navigation stay in ContactExperience so every
-   step follows the same rules (AGENTS.md: Interface copy). */
+   step follows the same rules (.claude/rules/interface.md: Interface copy). */
 
 import type { Branch } from "../../../lib/brand.ts";
 import { contactContextLimit } from "../../../lib/config/validation.ts";
